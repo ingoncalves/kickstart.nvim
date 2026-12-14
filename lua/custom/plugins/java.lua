@@ -3,6 +3,8 @@
 return {
   {
     'nvim-java/nvim-java',
+    -- Only used on the Windows work machine (the setup below relies on the Windows cert store)
+    enabled = vim.fn.has 'win32' == 1,
     ft = 'java',
     config = function()
       -- The corporate proxy (Zscaler) re-signs HTTPS traffic with a root CA that is only in the
